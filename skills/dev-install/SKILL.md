@@ -1,6 +1,6 @@
 ---
 name: dev-install
-description: 把 dev-workflow 套件安装到当前项目：补齐套件和依赖的 skill，初始化 OpenSpec，注册 dev-agent，生成项目配置。Use when 第一次在项目里使用 dev-workflow，或者要升级、修复它的安装。
+description: 把 dev-workflow 套件安装到当前项目：补齐套件和依赖的 skill，初始化 OpenSpec，注册三级架构的全部 agent，设置 subagent 嵌套深度，生成项目配置。Use when 第一次在项目里使用 dev-workflow，或者要升级、修复它的安装。
 ---
 
 # dev-install
@@ -48,27 +48,39 @@ npx skills add unclebob/ub-mode -y
 
 没有 `openspec/` 目录时，执行 `openspec init --tools <用户正在使用的工具，比如 claude,cursor>`。
 
-## 5. dev-agent
+## 5. Agents
 
-执行本 skill 目录下的 `scripts/link-agent.sh`。它会找到 `dev-workflow` 实际安装的位置，在 `.claude/agents/dev-agent.md` 建一个相对路径的软链接。通过 Claude Code 插件安装的，dev-agent 已经自动注册，跳过这一步。
+执行本 skill 目录下的 `scripts/link-agent.sh`。它会找到 `dev-workflow` 实际安装的位置，把 `agents/` 下的六个 agent（`dev-lead`、`dev-team-lead`、`dev-agent`、`dev-ops`、`dev-scout`、`dev-reviewer`）逐个软链接到 `.claude/agents/`。项目里已经有同名的普通文件时脚本会跳过并报出来，把冲突告诉用户，由用户决定改名还是覆盖。通过 Claude Code 插件安装的，agent 已经自动注册，跳过这一步。
 
-完成后提醒用户：要重启会话，`dev-agent` 才会出现在可用的 agent 列表里。
+## 6. 嵌套深度
 
-## 6. Issue tracker
+三级结构需要 subagent 再派 subagent。在项目的 `.claude/settings.json` 里合并下面这一项，不要覆盖文件里已有的其他内容：
+
+```json
+{ "env": { "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "2" } }
+```
+
+已经有这一项且值不小于 2 的，跳过。用户明确不想开启嵌套的，不写，告诉用户流程会按 `organization.md` 降级为二级运行。
+
+完成后提醒用户：要重启会话，新 agent 和设置才会生效；之后用 `claude --agent dev-lead` 启动主会话。
+
+## 7. Issue tracker
 
 没有 `docs/agents/issue-tracker.md` 时，请用户自己运行 `/setup-matt-pocock-skills`。这个 skill 只能由用户触发，模型无法调用。等用户运行完再继续。
 
-## 7. 项目配置
+## 8. 项目配置
 
 没有 `docs/agents/dev-workflow.md` 时，按 [references/setup.md](references/setup.md) 生成。
 
-## 8. 验证
+## 9. 验证
 
 逐项确认：
 
 - 第 2、3 步列出的 skill 都在 skills 目录里
-- `.claude/agents/dev-agent.md` 能正确解析到 `dev-workflow/agents/dev-agent.md`
+- `.claude/agents/` 下六个 dev-* agent 都能正确解析到 `dev-workflow/agents/` 里的同名文件
+- `.claude/settings.json` 的 `env` 里 `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` 不小于 2（用户选择不开启的除外）
+- `docs/agents/dev-workflow.md` 「模型」一节里出现的模型，当前账号都能用（比如没有 fable 时已改成 opus）
 - `docs/agents/issue-tracker.md` 和 `docs/agents/dev-workflow.md` 都存在，并且 `docs/agents/dev-workflow.md` 里每一项都填了确定的值
 - 项目配置里的 `test` 命令，对一个已有的测试能跑通；项目里还没有任何测试的，跑一次 `test-all` 确认命令本身可用
 
-出口：上面每一项都通过。告诉用户安装已经完成，处理 issue 时从 `dev-issue` 开始，中途断了就用 `dev-workflow` 判断当前阶段。
+出口：上面每一项都通过。告诉用户安装已经完成：用 `claude --agent dev-lead` 启动主会话，处理 issue 时从 `dev-issue` 开始，中途断了就用 `dev-workflow` 判断当前阶段。

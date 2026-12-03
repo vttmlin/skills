@@ -14,7 +14,9 @@ description: 从 issue 到合并交付的通用开发流程入口：判断当前
 | 开发 | `dev-implement` | 每个 change 分支的测试都通过 |
 | 测试 | `dev-test` | PR 已合并，所有 change 已归档，worktree 已清空 |
 
-共享约定见 [references/conventions.md](references/conventions.md)。
+共享约定见 [references/conventions.md](references/conventions.md)，三级 agent 架构（主代理 `dev-lead` → 每个 change 一个 agent team `dev-team-lead` → 成员 `dev-agent` / `dev-ops` / `dev-scout` / `dev-reviewer`）、模型和 effort 的分配、会话重用、失败升级见 [references/organization.md](references/organization.md)。
+
+推荐用 `claude --agent dev-lead` 启动主会话；没有用它启动时，当前主会话就按 `dev-lead` 的职责行事。
 
 ## 安装
 
@@ -29,4 +31,4 @@ description: 从 issue 到合并交付的通用开发流程入口：判断当前
 3. 有 change 的 `tasks.md` 里还存在未勾选的任务（最后的验证项除外） → `dev-implement`
 4. 其他情况 → `dev-test`
 
-找到之后，用父 issue 上最近一条状态报告里的「下一步最小行动」，作为那个 skill 的起点。
+找到之后，用父 issue 上最近一条状态报告里的「下一步最小行动」，作为那个 skill 的起点。断点续做时，状态报告里列出的「可重用」agent 已经不在当前会话里，一律新派。

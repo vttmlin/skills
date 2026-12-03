@@ -8,8 +8,8 @@
     {
       "name": "dev-workflow",
       "source": "./",
-      "description": "issue → 需求 → 开发 → 测试四个阶段的 skill、并行实现代理 dev-agent，以及安装和反馈工具",
-      "version": "1.0.0",
+      "description": "issue → 需求 → 开发 → 测试四个阶段的 skill、三级 agent 架构（主代理 dev-lead → agent team dev-team-lead → 成员），以及安装和反馈工具",
+      "version": "2.0.0",
       "strict": false,
       "skills": [
         "./skills/dev-workflow",
@@ -21,7 +21,12 @@
         "./skills/dev-feedback"
       ],
       "agents": [
-        "./skills/dev-workflow/agents/dev-agent.md"
+        "./skills/dev-workflow/agents/dev-lead.md",
+        "./skills/dev-workflow/agents/dev-team-lead.md",
+        "./skills/dev-workflow/agents/dev-agent.md",
+        "./skills/dev-workflow/agents/dev-ops.md",
+        "./skills/dev-workflow/agents/dev-scout.md",
+        "./skills/dev-workflow/agents/dev-reviewer.md"
       ]
     }
   ]
