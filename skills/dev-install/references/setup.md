@@ -1,6 +1,6 @@
 # Setup
 
-生成 `docs/agents/dev-workflow.md`，由 `dev-install` 的第 7 步调用。做法是：先探查，再写出草稿给用户看，用户确认后才写入。
+生成 `docs/agents/dev-workflow.md`，由 `dev-install` 的第 8 步调用。做法是：先探查，再写出草稿给用户看，用户确认后才写入。
 
 ## 1. 探查项目
 
@@ -10,6 +10,8 @@
 - **新 worktree 能否直接构建**：被 `.gitignore` 忽略、但构建必需的文件（本地配置、密钥、SDK 路径等）。
 - **热点文件**：多个功能都会改到的文件，可以从 git 历史里高频修改的文件里找线索。
 - **已有的质量工具**：lint、覆盖率、变异测试等。
+- **可用的模型**：当前账号能用哪些模型（fable、opus、sonnet、haiku），决定「模型」一节要不要改默认值。
+- **同名 agent**：`.claude/agents/` 里是否已经有 `dev-lead`、`dev-agent` 等同名文件。
 
 ## 2. 写 `docs/agents/dev-workflow.md`
 
@@ -38,7 +40,13 @@
 
 ## 调度
 
-- max-agents: <同时运行的 dev-agent 数上限，建议 4–6>
+- max-agents: <全局同时运行的 dev-agent 数上限，建议 4–6；主代理会把它分给各个 agent team>
+
+## 模型
+
+<和 dev-workflow 的 references/organization.md 默认值不同的才写；没有就写「沿用默认」。比如：>
+- dev-lead: opus / xhigh（账号没有 fable）
+- 机械任务组: sonnet / low（项目不允许用 haiku）
 
 ## 归档
 
@@ -60,4 +68,4 @@
 
 - 把 `union-merge` 里的文件写进 `.gitattributes`。
 - 在 `openspec/config.yaml` 的 `rules.tasks` 里加一条：任务格式遵循 `dev-requirements` 的 `references/tasks-format.md`。
-- 在 `AGENTS.md`（或 `CLAUDE.md`）里加一行：处理 issue 时使用 `dev-workflow` skill，项目配置见 `docs/agents/dev-workflow.md`。
+- 在 `AGENTS.md`（或 `CLAUDE.md`）里加一行：处理 issue 时用 `claude --agent dev-lead` 启动并使用 `dev-workflow` skill，项目配置见 `docs/agents/dev-workflow.md`。
