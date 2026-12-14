@@ -8,7 +8,7 @@
     {
       "name": "dev-workflow",
       "source": "./",
-      "description": "issue → 需求 → 开发 → 测试四个阶段的 skill、三级 agent 架构（主代理 dev-lead → agent team dev-team-lead → 成员），以及安装和反馈工具",
+      "description": "issue → 需求 → 开发 → 测试四个阶段的 skill、三级 agent 架构（主代理 dev-lead → agent team dev-team-lead → 成员），以及项目接入和反馈工具",
       "version": "2.0.0",
       "strict": false,
       "skills": [

@@ -17,7 +17,7 @@
 - `docs/agents/dev-workflow.md`：测试命令、构建命令、热点文件、worktree 位置、并发上限、归档附加步骤、领域检查项。
 - `docs/agents/issue-tracker.md`：如何读取、创建、评论 issue，以及如何建立父子关系和依赖关系。
 
-任何一个文件不存在，就先运行 `dev-install` 完成安装。各 skill 里的 `<test>`、`<build>`、`<owner-only-files>` 等占位符，指的都是 `docs/agents/dev-workflow.md` 里对应的条目。
+任何一个文件不存在，就先运行 `dev-install` 完成项目接入。各 skill 里的 `<test>`、`<build>`、`<owner-only-files>` 等占位符，指的都是 `docs/agents/dev-workflow.md` 里对应的条目。
 
 ## 构建规则
 

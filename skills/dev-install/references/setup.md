@@ -1,6 +1,6 @@
 # Setup
 
-生成 `docs/agents/dev-workflow.md`，由 `dev-install` 的第 8 步调用。做法是：先探查，再写出草稿给用户看，用户确认后才写入。
+生成 `docs/agents/dev-workflow.md`，由 `dev-install` 的第 5 步调用。做法是：先探查，再写出草稿给用户看，用户确认后才写入。
 
 ## 1. 探查项目
 
