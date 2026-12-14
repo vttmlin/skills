@@ -26,47 +26,64 @@
 | `dev-requirements` | 需求阶段：拷问到没有遗漏，拆分 sub-issue，为每个 sub-issue 生成 OpenSpec change |
 | `dev-implement` | 开发阶段：每个 change 组建一个 agent team；团队给任务分组、按难度定模型，每组派一个 `dev-agent` 在独立 worktree 里按 TDD + ub-mode 实现 |
 | `dev-test` | 测试阶段：合并到集成分支统一测试，并行审查，交回原团队返工，然后发 PR、归档 |
-| `dev-install` | 把套件安装到项目里：补齐依赖，初始化 OpenSpec，注册六个 agent，设置嵌套深度，生成项目配置 |
+| `dev-install` | 项目级接入：检查套件、依赖和 OpenSpec 是否就绪，注册六个 agent，设置嵌套深度，生成项目配置。不负责安装 |
 | `dev-feedback` | 把这些 skill 或 agent 的问题、功能建议整理成 issue，提交到本仓库 |
 
 `dev-issue`、`dev-requirements`、`dev-implement`、`dev-test` 会读取 `dev-workflow` 的共享约定，所以这几个 skill 必须和 `dev-workflow` 装在同一个目录下。
 
 ## 安装
 
-### 方式一：npx skills
+安装分三步：装套件，装依赖，再在项目里初始化 OpenSpec 并运行 `dev-install`。`dev-install` 只做最后的项目级接入，不会替你安装任何 skill，也不会执行 `openspec init`；前两步缺了什么，它会列出来并停下。
 
-推荐先只装 `dev-install`，再让它补齐其余的部分：
+### 1. 装套件
 
-```bash
-npx skills add vttmlin/skills -s dev-install
-```
-
-然后在 AI 工具里运行 `/dev-install`。
-
-也可以一次全部装上，或者交互式地挑选要装的 skill：
+方式一：npx skills。一次全部装上，或者交互式地挑选（至少要装 `dev-workflow`、`dev-issue`、`dev-requirements`、`dev-implement`、`dev-test` 和 `dev-install`）：
 
 ```bash
 npx skills add vttmlin/skills -s '*'
 npx skills add vttmlin/skills
 ```
 
-### 方式二：Claude Code 插件
+方式二：Claude Code 插件。
 
 ```bash
 claude plugin marketplace add vttmlin/skills
 claude plugin install dev-workflow@vttmlin-skills
 ```
 
-插件会把 7 个 skill 和 6 个 agent 一起装好，skill 的名称带有 `dev-workflow:` 前缀，比如 `/dev-workflow:dev-install`。装完后运行一次 `/dev-workflow:dev-install`，补齐依赖和项目配置。
+插件会把 7 个 skill 和 6 个 agent 一起装好，skill 的名称带有 `dev-workflow:` 前缀，比如 `/dev-workflow:dev-install`。
+
+### 2. 装依赖
+
+按下面「依赖」一节的命令装好 OpenSpec CLI 和依赖的 skill。
+
+### 3. 接入项目
+
+在项目根目录初始化 OpenSpec（已经有 `openspec/` 目录的跳过）：
+
+```bash
+openspec init --tools <你正在使用的工具，比如 claude,cursor>
+```
+
+然后在 AI 工具里运行 `/dev-install`（插件方式是 `/dev-workflow:dev-install`），完成项目级接入。
 
 ## 依赖
 
-`dev-install` 会检查并安装这些依赖：
+需要自行安装，`dev-install` 只检查不安装：
 
 - [OpenSpec](https://github.com/Fission-AI/OpenSpec) CLI
 - `grilling`、`domain-modeling`、`pr`、`setup-matt-pocock-skills`，来自 [mattpocock/skills](https://github.com/mattpocock/skills)
 - `test-driven-development`，来自 [obra/superpowers](https://github.com/obra/superpowers)
 - `ub-mode`，来自 [unclebob/ub-mode](https://github.com/unclebob/ub-mode)
+
+```bash
+npm install -g @fission-ai/openspec
+npx skills add mattpocock/skills -s grilling domain-modeling pr setup-matt-pocock-skills -y
+npx skills add obra/superpowers -s test-driven-development -y
+npx skills add unclebob/ub-mode -y
+```
+
+依赖的 skill 要和套件装在同一批 agent 下；套件已经装在哪些 agent 下，就用 `-a` 指定同样的 agent。
 
 ## 项目配置
 
